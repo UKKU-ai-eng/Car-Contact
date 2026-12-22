@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>അടിയന്തര പാർക്കിംഗ് കോൺടാക്റ്റ്</title>
+    <!-- മലയാളം ഫോണ്ട് (Noto Sans Malayalam) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- ഐക്കണുകൾ (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Malayalam', sans-serif;
+        }
+        body {
+            background-color: #f0f4f8;
+            color: #1e293b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 28px 20px;
+        }
+        .header i {
+            font-size: 38px;
+            margin-bottom: 10px;
+            color: #facc15;
+        }
+        .header h1 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 20px;
+        }
+        .info-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .info-box i {
+            font-size: 26px;
+            color: #1e3a8a;
+        }
+        .info-text {
+            text-align: left;
+        }
+        .info-text .label {
+            font-size: 12px;
+            color: #64748b;
+        }
+        .info-text .number {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: 0.5px;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            color: white;
+            margin-bottom: 12px;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .btn-whatsapp {
+            background-color: #25D366;
+        }
+        .btn-call {
+            background-color: #2563eb;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .btn-call span.sub {
+            font-size: 12px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+        .reason-section {
+            margin-top: 20px;
+            text-align: left;
+            background: #f8fafc;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        .reason-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #334155;
+        }
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .chip {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .chip.active {
+            background: #1e3a8a;
+            color: #ffffff;
+            border-color: #1e3a8a;
+        }
+        .footer {
+            padding: 14px 20px;
+            font-size: 11px;
+            color: #64748b;
+            border-top: 1px solid #f1f5f9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="header">
+            <i class="fa-solid fa-square-parking"></i>
+            <h1>അടിയന്തര പാർക്കിംഗ് കോൺടാക്റ്റ്</h1>
+            <p>ഈ വാഹനം മാറ്റാൻ ഉടമയെ ബന്ധപ്പെടുക</p>
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                <i class="fa-solid fa-car"></i>
+                <div class="info-text">
+                    <div class="label">കാർ പാർക്കിംഗ് വിവരങ്ങൾ</div>
+                    <div class="number" id="displayPhone">+91 9544684785</div>
+                </div>
+            </div>
+
+            <!-- വാട്സാപ്പ് ബട്ടൺ -->
+            <a id="whatsappBtn" href="#" class="btn btn-whatsapp" target="_blank">
+                <i class="fa-brands fa-whatsapp" style="font-size: 20px;"></i>
+                വാട്സാപ്പിൽ സന്ദേശം അയക്കുക
+            </a>
+
+            <!-- കോൾ ബട്ടൺ -->
+            <a id="callBtn" href="tel:+919544684785" class="btn btn-call">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-phone"></i>
+                    നേരിട്ട് വിളിക്കുക
+                </div>
+                <span class="sub">+91 9544684785</span>
+            </a>
+
+            <!-- കാരണം തിരഞ്ഞെടുക്കാനുള്ള ഭാഗം -->
+            <div class="reason-section">
+                <div class="reason-title">കാരണം തിരഞ്ഞെടുക്കുക (വാട്സാപ്പ് മെസ്സേജിന്):</div>
+                <div class="chips" id="reasonChips">
+                    <button type="button" class="chip active" data-reason="വണ്ടി തടസ്സപ്പെട്ടിരിക്കുന്നു, ദയവായി ഒന്ന് മാറ്റാമോ?">വണ്ടി തടസ്സപ്പെട്ടിരിക്കുന്നു</button>
+                    <button type="button" class="chip" data-reason="ദയവായി നിങ്ങളുടെ കാർ അവിടെ നിന്ന് ഒന്ന് മാറ്റാമോ?">വണ്ടി മാറ്റണം</button>
+                    <button type="button" class="chip" data-reason="അടിയന്തര ആവശ്യമുണ്ട്, ദയവായി വേഗം കാർ മാറ്റാമോ?">അടിയന്തര ആവശ്യം</button>
+                    <button type="button" class="chip" data-reason="നിങ്ങളുടെ കാർ നോ പാർക്കിംഗ് ഏരിയയിലാണ് ഉള്ളത്.">നോ പാർക്കിംഗ് ഏരിയ</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            കാറിന്റെ വിൻഡ്ഷീൽഡിലെ QR കോഡ് സ്കാൻ ചെയ്തതിന് നന്ദി
+        </div>
+    </div>
+
+    <script>
+        // നിങ്ങളുടെ ഫോൺ നമ്പർ (രാജ്യത്തിന്റെ കോഡ് + ഇല്ലാതെ വാട്സാപ്പിന്)
+        const WHATSAPP_NUMBER = "919544684785"; 
+        let selectedReason = "വണ്ടി തടസ്സപ്പെട്ടിരിക്കുന്നു, ദയവായി ഒന്ന് മാറ്റാമോ?";
+
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        const chips = document.querySelectorAll('.chip');
+
+        // വാട്സാപ്പ് ലിങ്ക് അപ്‌ഡേറ്റ് ചെയ്യാനുള്ള ഫംഗ്ഷൻ
+        function updateWhatsAppLink() {
+            const message = `ഹലോ, ഞാൻ നിങ്ങളുടെ കാറിന്റെ QR കോഡ് സ്കാൻ ചെയ്തതാണ്. ${selectedReason}`;
+            const encodedMessage = encodeURIComponent(message);
+            whatsappBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+        }
+
+        // ചിപ്പുകളിൽ ക്ലിക്ക് ചെയ്യുമ്പോൾ
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                // എല്ലാ ചിപ്പുകളിൽ നിന്നും active ക്ലാസ് മാറ്റുക
+                chips.forEach(c => c.classList.remove('active'));
+                // ക്ലിക്ക് ചെയ്ത ചിപ്പിന് active ക്ലാസ് നൽകുക
+                chip.classList.add('active');
+                selectedReason = chip.getAttribute('data-reason');
+                updateWhatsAppLink();
+            });
+        });
+
+        // പേജ് ലോഡ് ആകുമ്പോൾ തന്നെ ലിങ്ക് സെറ്റ് ചെയ്യുക
+        updateWhatsAppLink();
+    </script>
+
+</body>
+</html>
