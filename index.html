@@ -4,196 +4,402 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>അടിയന്തര പാർക്കിംഗ് കോൺടാക്റ്റ്</title>
-    <!-- മലയാളം ഫോണ്ട് (Noto Sans Malayalam) -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- ഐക്കണുകൾ (Font Awesome) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --bg-top: #e0f2fe;
+            --bg-bottom: #f8fafc;
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --accent: #38bdf8;
+            --whatsapp: #16a34a;
+            --whatsapp-hover: #15803d;
+            --ink: #0f172a;
+            --muted: #475569;
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --border: #bae6fd;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: 'Noto Sans Malayalam', sans-serif;
         }
+
         body {
-            background-color: #f0f4f8;
-            color: #1e293b;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 10%, #bae6fd 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, #e0f2fe 0%, transparent 50%),
+                linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 65%);
+            color: var(--ink);
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            padding: 16px;
+            padding: 18px;
         }
+
         .card {
-            background: #ffffff;
             width: 100%;
-            max-width: 400px;
-            border-radius: 20px;
+            max-width: 410px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 28px;
             overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 20px 45px rgba(2, 132, 199, 0.14);
+        }
+
+        .hero {
+            position: relative;
+            background: linear-gradient(145deg, #0369a1 0%, #0284c7 55%, #38bdf8 100%);
+            color: #ffffff;
+            padding: 26px 22px 34px;
             text-align: center;
         }
-        .header {
-            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-            color: white;
-            padding: 28px 20px;
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 22px;
+            background: #ffffff;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
         }
-        .header i {
-            font-size: 38px;
-            margin-bottom: 10px;
-            color: #facc15;
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 14px;
         }
-        .header h1 {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 6px;
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.8);
+            animation: pulse 1.8s infinite;
         }
-        .header p {
-            font-size: 13px;
-            opacity: 0.9;
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.85); }
+            70% { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
         }
-        .content {
-            padding: 20px;
-        }
-        .info-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 14px;
+
+        .wagonr-wrap {
+            width: 126px;
+            height: 66px;
+            margin: 0 auto 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            margin-bottom: 20px;
+            filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.22));
         }
-        .info-box i {
-            font-size: 26px;
-            color: #1e3a8a;
+
+        .hero h1 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 4px;
         }
-        .info-text {
-            text-align: left;
+
+        .hero p {
+            font-size: 13px;
+            opacity: 0.94;
         }
-        .info-text .label {
-            font-size: 12px;
-            color: #64748b;
+
+        .content {
+            padding: 6px 20px 20px;
         }
-        .info-text .number {
-            font-size: 17px;
+
+        .number-card {
+            background: #f0f9ff;
+            border: 1.5px solid #bae6fd;
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .number-meta .tag {
+            font-size: 11px;
+            color: var(--primary-dark);
             font-weight: 700;
-            color: #0f172a;
-            letter-spacing: 0.5px;
         }
+
+        .number-meta .num {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--ink);
+            letter-spacing: 0.4px;
+        }
+
+        .copy-btn {
+            background: #ffffff;
+            color: var(--primary-dark);
+            border: 1px solid #7dd3fc;
+            border-radius: 12px;
+            padding: 9px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background: #e0f2fe;
+        }
+
         .btn {
+            width: 100%;
+            border: none;
+            border-radius: 16px;
+            padding: 15px 18px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            width: 100%;
-            padding: 14px;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 600;
-            text-decoration: none;
-            color: white;
             margin-bottom: 12px;
-            transition: transform 0.15s ease, opacity 0.15s ease;
-            border: none;
             cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
+
         .btn:active {
             transform: scale(0.98);
         }
+
         .btn-whatsapp {
-            background-color: #25D366;
+            background: linear-gradient(135deg, #22c55e, var(--whatsapp));
+            box-shadow: 0 10px 20px rgba(22, 163, 74, 0.24);
         }
+
+        .btn-whatsapp:hover {
+            background: linear-gradient(135deg, #16a34a, var(--whatsapp-hover));
+        }
+
         .btn-call {
-            background-color: #2563eb;
+            background: linear-gradient(135deg, #0ea5e9, var(--primary-dark));
+            box-shadow: 0 10px 20px rgba(2, 132, 199, 0.24);
             flex-direction: column;
             gap: 2px;
         }
-        .btn-call span.sub {
+
+        .btn-call .sub {
             font-size: 12px;
-            font-weight: 400;
-            opacity: 0.9;
+            font-weight: 500;
+            opacity: 0.92;
         }
-        .reason-section {
-            margin-top: 20px;
-            text-align: left;
+
+        .reason-box {
             background: #f8fafc;
-            padding: 14px;
-            border-radius: 12px;
             border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 14px;
+            margin-top: 6px;
         }
+
         .reason-title {
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
             margin-bottom: 10px;
-            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
+
         .chips {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
         }
+
         .chip {
             background: #ffffff;
             border: 1px solid #cbd5e1;
             color: #334155;
-            padding: 6px 12px;
-            border-radius: 20px;
+            padding: 7px 12px;
+            border-radius: 999px;
             font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
         }
+
         .chip.active {
-            background: #1e3a8a;
+            background: #0284c7;
             color: #ffffff;
-            border-color: #1e3a8a;
+            border-color: #0284c7;
+            box-shadow: 0 6px 14px rgba(2, 132, 199, 0.22);
         }
+
+        .qr-row {
+            margin-top: 14px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .qr-btn {
+            background: #f0f9ff;
+            color: var(--primary-dark);
+            border: 1px dashed #38bdf8;
+            border-radius: 12px;
+            padding: 9px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
         .footer {
-            padding: 14px 20px;
+            text-align: center;
             font-size: 11px;
             color: #64748b;
+            padding: 12px 18px 18px;
             border-top: 1px solid #f1f5f9;
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 50;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 22px;
+            width: 100%;
+            max-width: 320px;
+            text-align: center;
+            box-shadow: 0 24px 50px rgba(15, 23, 42, 0.28);
+        }
+
+        .modal-box h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+            color: var(--primary-dark);
+        }
+
+        .modal-box p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .modal-box img {
+            width: 185px;
+            height: 185px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 14px;
+        }
+
+        .close-btn {
+            width: 100%;
+            background: #0284c7;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 10px;
+            font-weight: 700;
+            cursor: pointer;
         }
     </style>
 </head>
 <body>
-
-    <div class="card">
-        <div class="header">
-            <i class="fa-solid fa-square-parking"></i>
-            <h1>അടിയന്തര പാർക്കിംഗ് കോൺടാക്റ്റ്</h1>
-            <p>ഈ വാഹനം മാറ്റാൻ ഉടമയെ ബന്ധപ്പെടുക</p>
-        </div>
-
-        <div class="content">
-            <div class="info-box">
-                <i class="fa-solid fa-car"></i>
-                <div class="info-text">
-                    <div class="label">കാർ പാർക്കിംഗ് വിവരങ്ങൾ</div>
-                    <div class="number" id="displayPhone">+91 9544684785</div>
-                </div>
+    <main class="card">
+        <section class="hero">
+            <div class="status-pill">
+                <span class="pulse-dot"></span>
+                PARKING QR CONTACT
             </div>
 
-            <!-- വാട്സാപ്പ് ബട്ടൺ -->
-            <a id="whatsappBtn" href="#" class="btn btn-whatsapp" target="_blank">
-                <i class="fa-brands fa-whatsapp" style="font-size: 20px;"></i>
+            <!-- ലളിതമായ Wagon R ശൈലിയിലുള്ള SVG -->
+            <div class="wagonr-wrap" aria-hidden="true">
+                <svg viewBox="0 0 180 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="90" cy="83" rx="66" ry="7" fill="rgba(15,23,42,0.28)"/>
+                    <path d="M24 58L35 24C37 19 42 16 48 16H132C138 16 143 19 145 24L156 58V72C156 75 153 78 150 78H30C27 78 24 75 24 72V58Z" fill="#FFFFFF"/>
+                    <path d="M40 26H86V47H33L40 26Z" fill="#BAE6FD"/>
+                    <path d="M94 26H140L147 47H94V26Z" fill="#BAE6FD"/>
+                    <rect x="31" y="55" width="24" height="8" rx="4" fill="#FACC15"/>
+                    <rect x="125" y="55" width="24" height="8" rx="4" fill="#FACC15"/>
+                    <rect x="64" y="56" width="52" height="10" rx="5" fill="#0F172A"/>
+                    <circle cx="48" cy="78" r="11" fill="#0F172A"/>
+                    <circle cx="48" cy="78" r="5" fill="#E2E8F0"/>
+                    <circle cx="132" cy="78" r="11" fill="#0F172A"/>
+                    <circle cx="132" cy="78" r="5" fill="#E2E8F0"/>
+                </svg>
+            </div>
+
+            <h1>അടിയന്തര പാർക്കിംഗ് കോൺടാക്റ്റ്</h1>
+            <p>വാഹനം മാറ്റാൻ ഉടമയെ ഉടൻ ബന്ധപ്പെടുക</p>
+        </section>
+
+        <section class="content">
+            <div class="number-card">
+                <div class="number-meta">
+                    <div class="tag">ഫോൺ &amp; വാട്സാപ്പ്</div>
+                    <div class="num">+91 9544684785</div>
+                </div>
+                <button type="button" class="copy-btn" id="copyBtn">
+                    <i class="fa-regular fa-copy"></i>
+                    <span id="copyText">കോപ്പി</span>
+                </button>
+            </div>
+
+            <a id="whatsappBtn" href="#" class="btn btn-whatsapp" target="_blank" rel="noopener">
+                <i class="fa-brands fa-whatsapp" style="font-size: 21px;"></i>
                 വാട്സാപ്പിൽ സന്ദേശം അയക്കുക
             </a>
 
-            <!-- കോൾ ബട്ടൺ -->
-            <a id="callBtn" href="tel:+919544684785" class="btn btn-call">
-                <div style="display: flex; align-items: center; gap: 8px;">
+            <a href="tel:+919544684785" class="btn btn-call">
+                <span style="display: inline-flex; align-items: center; gap: 8px;">
                     <i class="fa-solid fa-phone"></i>
                     നേരിട്ട് വിളിക്കുക
-                </div>
+                </span>
                 <span class="sub">+91 9544684785</span>
             </a>
 
-            <!-- കാരണം തിരഞ്ഞെടുക്കാനുള്ള ഭാഗം -->
-            <div class="reason-section">
-                <div class="reason-title">കാരണം തിരഞ്ഞെടുക്കുക (വാട്സാപ്പ് മെസ്സേജിന്):</div>
+            <div class="reason-box">
+                <div class="reason-title">
+                    <i class="fa-solid fa-sliders"></i>
+                    കാരണം തിരഞ്ഞെടുക്കുക (വാട്സാപ്പ് മെസ്സേജിന്)
+                </div>
                 <div class="chips" id="reasonChips">
                     <button type="button" class="chip active" data-reason="വണ്ടി തടസ്സപ്പെട്ടിരിക്കുന്നു, ദയവായി ഒന്ന് മാറ്റാമോ?">വണ്ടി തടസ്സപ്പെട്ടിരിക്കുന്നു</button>
                     <button type="button" class="chip" data-reason="ദയവായി നിങ്ങളുടെ കാർ അവിടെ നിന്ന് ഒന്ന് മാറ്റാമോ?">വണ്ടി മാറ്റണം</button>
@@ -201,43 +407,82 @@
                     <button type="button" class="chip" data-reason="നിങ്ങളുടെ കാർ നോ പാർക്കിംഗ് ഏരിയയിലാണ് ഉള്ളത്.">നോ പാർക്കിംഗ് ഏരിയ</button>
                 </div>
             </div>
-        </div>
 
-        <div class="footer">
-            കാറിന്റെ വിൻഡ്ഷീൽഡിലെ QR കോഡ് സ്കാൻ ചെയ്തതിന് നന്ദി
+            <div class="qr-row">
+                <button type="button" class="qr-btn" id="openQrBtn">
+                    <i class="fa-solid fa-qrcode"></i>
+                    ഈ പേജിന്റെ QR കോഡ് കാണുക
+                </button>
+            </div>
+        </section>
+
+        <footer class="footer">
+            വിൻഡ്ഷീൽഡിലെ QR കോഡ് സ്കാൻ ചെയ്തതിന് നന്ദി
+        </footer>
+    </main>
+
+    <div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+        <div class="modal-box">
+            <h3 id="qrTitle">പാർക്കിംഗ് QR കോഡ്</h3>
+            <p id="qrUrlText"></p>
+            <img id="qrImg" alt="QR Code">
+            <button type="button" class="close-btn" id="closeQrBtn">അടയ്ക്കുക</button>
         </div>
     </div>
 
     <script>
-        // നിങ്ങളുടെ ഫോൺ നമ്പർ (രാജ്യത്തിന്റെ കോഡ് + ഇല്ലാതെ വാട്സാപ്പിന്)
-        const WHATSAPP_NUMBER = "919544684785"; 
+        const WHATSAPP_NUMBER = "919544684785";
         let selectedReason = "വണ്ടി തടസ്സപ്പെട്ടിരിക്കുന്നു, ദയവായി ഒന്ന് മാറ്റാമോ?";
 
-        const whatsappBtn = document.getElementById('whatsappBtn');
-        const chips = document.querySelectorAll('.chip');
+        const whatsappBtn = document.getElementById("whatsappBtn");
+        const chips = document.querySelectorAll(".chip");
+        const copyBtn = document.getElementById("copyBtn");
+        const copyText = document.getElementById("copyText");
+        const qrModal = document.getElementById("qrModal");
+        const openQrBtn = document.getElementById("openQrBtn");
+        const closeQrBtn = document.getElementById("closeQrBtn");
+        const qrImg = document.getElementById("qrImg");
+        const qrUrlText = document.getElementById("qrUrlText");
 
-        // വാട്സാപ്പ് ലിങ്ക് അപ്‌ഡേറ്റ് ചെയ്യാനുള്ള ഫംഗ്ഷൻ
         function updateWhatsAppLink() {
-            const message = `ഹലോ, ഞാൻ നിങ്ങളുടെ കാറിന്റെ QR കോഡ് സ്കാൻ ചെയ്തതാണ്. ${selectedReason}`;
-            const encodedMessage = encodeURIComponent(message);
-            whatsappBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            const msg = `ഹലോ, ഞാൻ നിങ്ങളുടെ കാറിന്റെ QR കോഡ് സ്കാൻ ചെയ്തതാണ്. ${selectedReason}`;
+            whatsappBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
         }
 
-        // ചിപ്പുകളിൽ ക്ലിക്ക് ചെയ്യുമ്പോൾ
-        chips.forEach(chip => {
-            chip.addEventListener('click', () => {
-                // എല്ലാ ചിപ്പുകളിൽ നിന്നും active ക്ലാസ് മാറ്റുക
-                chips.forEach(c => c.classList.remove('active'));
-                // ക്ലിക്ക് ചെയ്ത ചിപ്പിന് active ക്ലാസ് നൽകുക
-                chip.classList.add('active');
-                selectedReason = chip.getAttribute('data-reason');
+        chips.forEach((chip) => {
+            chip.addEventListener("click", () => {
+                chips.forEach((c) => c.classList.remove("active"));
+                chip.classList.add("active");
+                selectedReason = chip.dataset.reason;
                 updateWhatsAppLink();
             });
         });
 
-        // പേജ് ലോഡ് ആകുമ്പോൾ തന്നെ ലിങ്ക് സെറ്റ് ചെയ്യുക
+        copyBtn.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText("+919544684785");
+                copyText.textContent = "കോപ്പി ആയി";
+                setTimeout(() => { copyText.textContent = "കോപ്പി"; }, 1800);
+            } catch {
+                copyText.textContent = "9544684785";
+            }
+        });
+
+        openQrBtn.addEventListener("click", () => {
+            const currentUrl = window.location.href.startsWith("http")
+                ? window.location.href
+                : "https://example.github.io/car-contact/";
+            qrUrlText.textContent = currentUrl;
+            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(currentUrl)}`;
+            qrModal.classList.add("open");
+        });
+
+        closeQrBtn.addEventListener("click", () => qrModal.classList.remove("open"));
+        qrModal.addEventListener("click", (e) => {
+            if (e.target === qrModal) qrModal.classList.remove("open");
+        });
+
         updateWhatsAppLink();
     </script>
-
 </body>
 </html>
